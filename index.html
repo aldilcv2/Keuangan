@@ -18,7 +18,7 @@ html,body{margin:0}
 body{font-family:Nunito,-apple-system,system-ui,sans-serif;font-weight:600;color:var(--ink);min-height:100vh;padding-top:env(safe-area-inset-top);overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 6%,#ffe0e8 0,transparent 45%),radial-gradient(circle at 92% 42%,#ffeaf0 0,transparent 50%),#fff7f9}
 .app{max-width:520px;margin:0 auto;padding:14px 16px calc(110px + env(safe-area-inset-bottom));overflow:hidden}
-.sc{font-family:"Mrs Saint Delafield","Snell Roundhand",cursive;font-weight:400;font-size:40px;line-height:1;margin:4px 0 8px}
+.sc{font-family:"Mrs Saint Delafield","Snell Roundhand",cursive;font-weight:400;font-size:32px;line-height:1;margin:4px 0 8px}
 .big0{font-size:68px;color:var(--pk);margin:0}
 small,.mut{color:var(--mut);font-size:12.5px;font-weight:600}
 b{font-weight:800}
@@ -112,7 +112,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:12px 2px 5px}
 <ellipse cx="42" cy="106" rx="8" ry="5" fill="#ffb3c6"/><ellipse cx="98" cy="106" rx="8" ry="5" fill="#ffb3c6"/>
 <path d="M64 106q6 7 12 0" fill="none" stroke="#4a2432" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="101" r="2.6" fill="#ea5f86"/>
 <g class="bl"><g fill="#ff8fb1"><circle cx="118" cy="60" r="6.5"/><circle cx="112.5" cy="67.6" r="6.5"/><circle cx="103.5" cy="64.7" r="6.5"/><circle cx="103.5" cy="55.3" r="6.5"/><circle cx="112.5" cy="52.4" r="6.5"/></g><circle cx="110" cy="60" r="4.5" fill="#ffd76a"/></g></svg>
-<div class="sc">Uangku</div><p>Catat uang jadi lebih manis</p></div>
+<div class="sc">Hi Intan</div><p>Catat uang jadi lebih manis</p></div>
 <div id="t"></div>
 <input id="imf" type="file" accept="application/json,.json" hidden>
 <script>
@@ -177,7 +177,7 @@ const h=new Date().getHours(),sp=h<11?'pagi':h<15?'siang':h<18?'sore':'malam';
 const owe=S.debt.filter(d=>d.type==='owe').reduce((a,d)=>a+rem(d),0),lend=S.debt.filter(d=>d.type==='lend').reduce((a,d)=>a+rem(d),0);
 const old=Date.now()-(S.bk||S.c)>7*864e5&&S.tx.length,rc=[...S.tx].sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id)).slice(0,4);
 const T=[['tx','📒','Transaksi','#ffd9e2'],['wish','🛍️','Kebutuhan','#ffe6cc'],['debt','🤝','Utang Piutang','#e6dcff'],['set','👛','Anggaran','#d5f2e6'],['rep','📊','Laporan','#d6e9ff'],['data','💾','Backup','#fff2c2']];
-return `<div style="margin-bottom:8px"><div class="sc big0">Uangku</div><small>Selamat ${sp}, semoga harimu manis.</small></div>${ms()}
+return `<div style="margin-bottom:8px"><div class="sc big0">Hi Intan</div><small>Selamat ${sp}, semoga harimu manis.</small></div>${ms()}
 ${old?`<div class="card note"><b>Waktunya backup</b><br><small>Sudah lebih dari 7 hari sejak backup terakhir.</small><button class="mini" style="margin-top:10px" data-a="bk">Simpan backup sekarang</button></div>`:''}
 <div class="card"><div class="sc">Ringkasan</div><div class="sum"><div><small>SALDO</small><b>${rp(total())}</b></div><div><small>MASUK</small><b class="in">${rp(I)}</b></div><div><small>KELUAR</small><b class="out">${rp(O)}</b></div></div>${stripe(base?left/base*100:0)}<p class="cen ${left<0?'out':'in'}"><b>${base?(left<0?rp(-left)+' melebihi':rp(left)+' tersisa')+' dari '+rp(base):'Atur anggaran atau catat pemasukan'}</b></p></div>
 <div class="sc">Menu</div><div class="tiles">${T.map((x,i)=>`<button class="tile" style="--i:${i};--c:${x[3]}" data-a="nav" data-v="${x[0]}"><i>${x[1]}</i>${x[2]}</button>`).join('')}</div>
