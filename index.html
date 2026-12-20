@@ -305,6 +305,7 @@ ddel:d=>{const x=S.debt.find(y=>y.id===d.id);S.debt=S.debt.filter(y=>y.id!==d.id
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&ACT[t.dataset.a])ACT[t.dataset.a](t.dataset,t)});
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
 if(t.classList.contains('mny')){t.value=num(t.value)?num(t.value).toLocaleString('id-ID'):''}
+if(t.classList.contains('bud')){const v=num(t.value);if(v)S.bud[t.dataset.c]=v;else delete S.bud[t.dataset.c];save()}
 if(id==='fa')F.amt=num(t.value);else if(id==='fd')F.d=t.value;else if(id==='fn')F.note=t.value;else if(id==='fw')F.wid=t.value;else if(id==='fi')F.items=t.value;
 else if(id==='q')quick(t.value);else if(id==='s'){Q=t.value;$('#tl').innerHTML=txList()}});
 document.addEventListener('change',e=>{const t=e.target;
