@@ -136,7 +136,7 @@ const sh=n=>n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'jt':n>=1e3?Math.round(n/
 const sum=(a,ty)=>a.filter(t=>t.type===ty).reduce((s,t)=>s+t.amt,0);
 const empty=(a,b)=>`<div class="empty"><b>${a}</b><small>${b}</small></div>`;
 
-function fresh(){return{tx:[],wal:[{id:'w1',n:'Tunai',b:0},{id:'w2',n:'Bank',b:0},{id:'w3',n:'E-Wallet',b:0}],bud:{},debt:[],wish:[],bk:0,c:Date.now()}}
+function fresh(){return{tx:[],wal:[{id:'w1',n:'Tunai',b:0},{id:'w2',n:'Bank',b:0},{id:'w3',n:'E-Wallet',b:0}],bud:{},debt:[],cats:[],wish:[],bk:0,c:Date.now()}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.tx&&d.wal)return d}catch(e){}return fresh()}
 let S=load(),V='home',M=iso(new Date()).slice(0,7),F={},Q='',FL='',UN=null,tt,DT='owe';S.debt=S.debt||[];
 function save(){try{const prev=localStorage.getItem(KEY);if(prev)snap(prev);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Penyimpanan penuh, segera backup!')}}
@@ -205,14 +205,14 @@ return `<div class="grid"><div class="card"><small>Utang saya</small><div class=
 ${ls.length?ls.map(d=>{const r=rem(d),p=(d.amt-r)/d.amt*100,late=r>0&&d.due&&d.due<td;return `<div class="row" data-a="dedit" data-id="${d.id}"><span class="em">${r>0?(DT==='owe'?'🎀':'💝'):'✅'}</span><div class="fl"><b>${esc(d.name)}</b><small class="${late?'out':''}">${r<=0?'Lunas':d.due?(late?'Terlambat sejak ':'Jatuh tempo ')+fd(d.due).replace(/^\S+, /,''):'Tanpa jatuh tempo'}</small><div class="bar"><i style="width:${p}%"></i></div></div><div class="rt"><b class="${DT==='owe'?'out':'in'}">${rp(r)}</b><small>dari ${rp(d.amt)}</small></div></div>`}).join(''):empty('Belum ada catatan',DT==='owe'?'Catat utangmu supaya tidak lupa membayar.':'Catat uang yang kamu pinjamkan ke orang lain.')}`}
 function setV(){const mt=S.tx.filter(t=>t.d.startsWith(M)&&t.type==='out'&&real(t));
 return `${ms()}<div class="sec"><div class="sc">Dompet</div><button class="pill" data-a="wlad">+ Dompet</button></div>${S.wal.map(w=>`<div class="row" data-a="wled" data-id="${w.id}"><span class="em">👛</span><div class="fl"><b>${esc(w.n)}</b><small>Ketuk untuk ubah</small></div><b>${rp(bal(w))}</b></div>`).join('')}
-<div class="sc" style="margin-top:16px">Batas anggaran</div><div class="card">${Object.keys(OUT).filter(c=>c!=='Utang').map(c=>{const sp=mt.filter(t=>t.cat===c).reduce((a,t)=>a+t.amt,0),b=S.bud[c]||0,p=b?sp/b*100:0;return `<div class="bi"><div class="two"><span>${OUT[c]} ${c}</span><input class="mny bud" data-c="${c}" inputmode="numeric" placeholder="Tanpa batas" value="${b?b.toLocaleString('id-ID'):''}"></div>${b?`<div class="bar ${p>100?'r':p>80?'w':''}"><i style="width:${Math.min(100,p)}%"></i></div><small>${rp(sp)} terpakai, ${p>100?'lebih '+rp(sp-b):'sisa '+rp(b-sp)}</small>`:''}</div>`}).join('')}</div>`}
+<div class="sec" style="margin-top:16px"><div class="sc">Batas anggaran</div><button class="pill" data-a="catadd">+ Kategori</button></div><div class="card">${Object.keys(OUT).filter(c=>c!=='Utang').map(c=>{const sp=mt.filter(t=>t.cat===c).reduce((a,t)=>a+t.amt,0),b=S.bud[c]||0,p=b?sp/b*100:0;return `<div class="bi"><div class="two"><span>${OUT[c]} ${c}${CUST.has(c)?` <button class="x" data-a="catdel" data-c="${c}" style="width:26px;height:26px;font-size:11px;margin-left:4px" aria-label="Hapus kategori">✕</button>`:''}</span><input class="mny bud" data-c="${c}" inputmode="numeric" placeholder="Tanpa batas" value="${b?b.toLocaleString('id-ID'):''}"></div>${b?`<div class="bar ${p>100?'r':p>80?'w':''}"><i style="width:${Math.min(100,p)}%"></i></div><small>${rp(sp)} terpakai, ${p>100?'lebih '+rp(sp-b):'sisa '+rp(b-sp)}</small>`:''}</div>`}).join('')}</div>`}
 function dataV(){let sn=[];try{sn=JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){}
 return `<div class="card"><small>Terakhir backup</small><div class="big" style="font-size:20px">${S.bk?new Date(S.bk).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'}):'Belum pernah'}</div><small>Data tersimpan di HP ini saja. Simpan file backup ke Files, iCloud Drive, atau kirim ke WhatsApp.</small><button class="main" data-a="bk">Simpan backup</button><button class="ghost" data-a="imp">Pulihkan dari file</button></div>
 <div class="card"><div class="sc">Versi otomatis</div><small>Aplikasi menyimpan salinan sebelum perubahan, maksimal 5 versi terakhir. Berguna kalau salah hapus.</small><div style="margin-top:8px">${sn.length?sn.slice().reverse().map((x,i)=>`<div class="row"><div class="fl"><b>${new Date(x.t).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</b></div><button class="mini" data-a="snap" data-i="${sn.length-1-i}">Pulihkan</button></div>`).join(''):'<small>Belum ada versi tersimpan.</small>'}</div></div>
 <div class="card"><small>Tips iPhone: ketuk tombol Bagikan di Safari lalu pilih Tambah ke Layar Utama agar data lebih awet dan aplikasi tampil layar penuh.</small></div>
 <button class="del" data-a="reset">Hapus semua data</button>`}
 const VW={home:homeV,tx:txV,wish:wishV,debt:debtV,set:setV,rep:repV,data:dataV};
-function render(a){$('#v').innerHTML=`<div class="pg ${a?'':'st'}">${V==='home'?'':`<div class="top"><button class="back" data-a="nav" data-v="home" aria-label="Kembali">‹</button><div class="sc">${TT[V]}</div></div>`}${VW[V]()}</div>`;$('#fab').style.display=V==='home'||V==='tx'?'':'none'}
+function render(a){applyCats();$('#v').innerHTML=`<div class="pg ${a?'':'st'}">${V==='home'?'':`<div class="top"><button class="back" data-a="nav" data-v="home" aria-label="Kembali">‹</button><div class="sc">${TT[V]}</div></div>`}${VW[V]()}</div>`;$('#fab').style.display=V==='home'||V==='tx'?'':'none'}
 function go(v){if(v===V)return;const e=$('#v>.pg'),sw=()=>{V=v;render(1);scrollTo(0,0)};if(e){e.classList.add('out');setTimeout(sw,140)}else sw()}
 const wopt=f=>'<option value="">Jangan catat ke dompet</option>'+S.wal.map((w,i)=>`<option value="${w.id}" ${f&&!i?'selected':''}>${esc(w.n)}</option>`).join('');
 function debtSheet(id){const d=id?S.debt.find(x=>x.id===id):null,ty=d?d.type:DT,r=d?rem(d):0;
@@ -302,6 +302,16 @@ dpay:d=>{const x=S.debt.find(y=>y.id===d.id),a=Math.min(num($('#dp').value),rem(
 if(w)S.tx.push({id:uid(),type:x.type==='owe'?'out':'in',amt:a,cat:x.type==='owe'?'Utang':'Pinjaman',wid:w,d:t,note:x.type==='owe'?'Bayar utang ke '+x.name:x.name+' membayar piutang',items:''});
 save();closeS();render();toast(rem(x)<=0?'Lunas, hore!':'Pembayaran dicatat')},
 ddel:d=>{const x=S.debt.find(y=>y.id===d.id);S.debt=S.debt.filter(y=>y.id!==d.id);save();closeS();render();toast('Catatan dihapus',()=>{S.debt.push(x);save();render()})}});
+const CUST=new Set();let CE='🍰';
+function applyCats(){S.debt=S.debt||[];S.cats=S.cats||[];CUST.forEach(n=>{delete OUT[n];delete EM[n]});CUST.clear();S.cats.forEach(c=>{OUT[c.n]=c.e;EM[c.n]=c.e;CUST.add(c.n)})}
+function catSheet(){CE='🍰';const E=['🍰','☕','🎀','🐱','🚗','📚','💄','🏋️','🎁','🌿','🧸','✈️'];
+sheet(`<div class="hd"><div class="sc">Kategori baru</div><button class="x" data-a="close">✕</button></div><label>Nama kategori</label><input id="cn" placeholder="Contoh: Skincare" maxlength="20" autocomplete="off">
+<label>Ikon</label><div class="chs">${E.map((e,i)=>`<button class="ch ${i?'':'on'}" data-a="cemo" data-v="${e}">${e}</button>`).join('')}</div><input id="ce" placeholder="Atau ketik emoji sendiri" maxlength="4" style="margin-top:10px">
+<label>Batas per bulan (opsional)</label><input id="cb" class="mny" inputmode="numeric" placeholder="Rp 0"><button class="main" data-a="catsave">Simpan</button>`)}
+Object.assign(ACT,{catadd:catSheet,cemo:(d,el)=>{CE=d.v;document.querySelectorAll('[data-a=cemo]').forEach(b=>b.classList.toggle('on',b===el))},
+catsave:()=>{const n=$('#cn').value.trim();if(!n)return toast('Isi nama kategorinya');if(Object.keys(OUT).concat(Object.keys(IN)).some(k=>k.toLowerCase()===n.toLowerCase()))return toast('Nama kategori sudah ada');
+S.cats.push({n,e:$('#ce').value.trim()||CE});const b=num($('#cb').value);if(b)S.bud[n]=b;save();closeS();render();toast('Kategori ditambahkan')},
+catdel:d=>{const c=S.cats.find(x=>x.n===d.c),b=S.bud[d.c];S.cats=S.cats.filter(x=>x.n!==d.c);delete S.bud[d.c];save();render();toast('Kategori dihapus',()=>{S.cats.push(c);if(b)S.bud[c.n]=b;save();render()})}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&ACT[t.dataset.a])ACT[t.dataset.a](t.dataset,t)});
 document.addEventListener('input',e=>{const t=e.target,id=t.id;
 if(t.classList.contains('mny')){t.value=num(t.value)?num(t.value).toLocaleString('id-ID'):''}
